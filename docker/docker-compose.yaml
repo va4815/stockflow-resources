@@ -1,0 +1,23 @@
+# Shared by every environment. Put differences in docker-compose.<env>.yaml.
+services:
+  postgres:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-stockflow}
+      POSTGRES_USER: ${DB_USERNAME:-stockflow}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-stockflow}
+    volumes:
+      - ${DB_MOUNTING_PATH}:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - stockflow-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  stockflow-network:
+    driver: bridge

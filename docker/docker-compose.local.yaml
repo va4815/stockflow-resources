@@ -1,0 +1,12 @@
+# Local differences only. Merged on top of docker-compose.yaml by start.sh.
+name: stockflow
+
+services:
+  postgres:
+    container_name: stockflow-db
+    ports:
+      - "5432:5432"
+
+networks:
+  stockflow-network:
+    name: stockflow-network
