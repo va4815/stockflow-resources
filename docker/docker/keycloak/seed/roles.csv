@@ -1,0 +1,6 @@
+name,description
+PLATFORM_ADMIN,Platform administrator with full access to the Stockflow platform
+MERCHANT_OWNER,Owner of a merchant account and its shops
+SHOP_MANAGER,Manages a shop and its stock and staff
+SHOP_STAFF,Works in a shop and handles day-to-day stock operations
+CUSTOMER,Customer who buys from Stockflow shops

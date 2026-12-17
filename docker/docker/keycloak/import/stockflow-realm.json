@@ -1,0 +1,9 @@
+{
+  "realm": "stockflow",
+  "displayName": "Stockflow",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true
+}

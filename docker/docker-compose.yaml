@@ -25,7 +25,9 @@ services:
     ports:
       - "8081:8080"
       - "9000:9000"
-    command: ["start"]
+    command: ["start", "--import-realm"]
+    volumes:
+      - ./docker/keycloak/import:/opt/keycloak/data/import:ro
     environment:
       KC_HOSTNAME: localhost
       KC_HOSTNAME_PORT: 8080
@@ -33,14 +35,33 @@ services:
       KC_HTTP_ENABLED: true
       KC_HOSTNAME_STRICT_HTTPS: false
       KC_HEALTH_ENABLED: true
-      KEYCLOAK_ADMIN: ${KC_ADMIN_USERNAME}
-      KEYCLOAK_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://postgres/${KC_DB_NAME}
       KC_DB_USERNAME: ${KC_DB_USERNAME}
       KC_DB_PASSWORD: ${KC_DB_PASSWORD}
     depends_on:
       - postgres
+    networks:
+      - stockflow_network
+
+  keycloak-seed:
+    image: quay.io/keycloak/keycloak:26.7.4
+    container_name: stockflow-keycloak-seed
+    entrypoint: ["/bin/bash", "/seed/seed.sh"]
+    restart: "no"
+    environment:
+      STOCKFLOW_ENV: ${STOCKFLOW_ENV:?run this through start.sh}
+      KC_URL: ${KC_URL}
+      KC_REALM: ${KC_REALM}
+      KC_ADMIN_USERNAME: ${KC_ADMIN_USERNAME}
+      KC_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      STOCKFLOW_USER_DEFAULT_PASSWORD: ${STOCKFLOW_USER_DEFAULT_PASSWORD:?set STOCKFLOW_USER_DEFAULT_PASSWORD in the env file}
+    volumes:
+      - ./docker/keycloak/seed:/seed:ro
+    depends_on:
+      - keycloak
     networks:
       - stockflow_network
 

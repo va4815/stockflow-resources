@@ -38,6 +38,9 @@ if [ $# -eq 0 ]; then
   set -- up -d
 fi
 
+# Read by docker-compose.yaml, so keycloak-seed loads users.<environment>.csv
+export STOCKFLOW_ENV="$ENVIRONMENT"
+
 # Later files override earlier ones, so the base file comes first
 exec docker compose \
   -f "$BASE_FILE_PATH" \

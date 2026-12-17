@@ -1,0 +1,5 @@
+username,firstName,lastName,email,roles
+# Copy this file to users.<environment>.csv, e.g. users.local.csv (ignored by git), and add one user per line.
+# roles: names from roles.csv, several separated by ";" (or leave empty)
+# All users get the password from STOCKFLOW_USER_DEFAULT_PASSWORD in .env.<environment>.
+awong,Ada,Wong,ada.wong@example.com,SHOP_STAFF
